@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base tweaks */
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Components (reusable) */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-5 py-2 rounded-md font-medium text-white bg-brand-600 shadow-md-soft transition transform hover:-translate-y-0.5 hover:shadow-lg;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-5 py-2 rounded-md font-medium border border-brand-500 text-brand-500 bg-transparent transition hover:bg-brand-50 dark:hover:bg-gray-800;
+  }
+
+  .card {
+    @apply rounded-lg bg-white dark:bg-gray-800 shadow-md-soft p-4 transition transform hover:-translate-y-1 hover:shadow-lg-soft;
+  }
+
+  .badge {
+    @apply inline-block text-xs font-semibold px-2 py-1 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200;
+  }
+
+  .project-img-placeholder {
+    @apply h-40 rounded-md bg-gradient-to-br from-gray-100 to-gray-50 dark:from-gray-700 dark:to-gray-800 flex items-center justify-center text-gray-400 dark:text-gray-300;
+  }
+
+  /* Hero gradient background */
+  .hero-gradient {
+    background: linear-gradient(
+      90deg,
+      rgba(139, 92, 246, 0.08) 0%,
+      rgba(59, 130, 246, 0.06) 40%,
+      rgba(58, 65, 84, 0.03) 100%
+    );
+    background-size: 200% 200%;
+  }
+}
+
+/* Motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-outline,
+  .card {
+    transition: none !important;
+    animation: none !important;
+  }
+}
